@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Volunteering Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  animation: rainbowBG 20s linear infinite;
+}
+@keyframes rainbowBG {
+  0% { background: #ff0000; }
+  16% { background: #ff7f00; }
+  32% { background: #ffff00; }
+  48% { background: #00ff00; }
+  64% { background: #0000ff; }
+  80% { background: #4b0082; }
+  100% { background: #8b00ff; }
+}
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  text-align: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+nav a {
+  color: #fff;
+  margin: 0 20px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: #ffeb3b;
+}
+section {
+  width: 100%;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background 1s;
+  padding: 20px;
+}
+section.active {
+  display: flex;
+}
+h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+}
+p {
+  font-size: 18px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+.btn {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 15px 30px;
+  margin: 20px 10px;
+  border-radius: 12px;
+  font-size: 20px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.4);
+}
+/* Headline Slider */
+#manşet {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: background 1s;
+}
+#manşet::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+#manşet-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+#manşet h1 {
+  font-size: 50px;
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+}
+#manşet p {
+  font-size: 22px;
+  margin-top: 10px;
+}
+.manşet-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  background: rgba(0,0,0,0.3);
+  padding: 10px 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  z-index: 3;
+}
+.manşet-btn.left {
+  left: 20px;
+}
+.manşet-btn.right {
+  right: 20px;
+}
+
+/* Ad Area - top right only text */
+#reklam {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 180px;
+  height: 50px;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+  background: #ffd54f;
+  color: #6d4c41;
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  text-align: center;
+  padding: 5px;
+  border: 2px solid #6d4c41;
+  transition: box-shadow 0.3s;
+}
+#reklam:hover {
+  box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+}
+</style>
+
+<script>
+// Tab switching
+function showSection(id) {
+  document.querySelectorAll("section").forEach((s) => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// Headline slider
+const headlines = [
+  { title: "Today’s Most Active Volunteer Projects in Turkey", desc: "Get information about current volunteer projects in children, environment, and social aid areas.", bg: "https://picsum.photos/1200/600?random=1" },
+  { title: "TEMA Foundation’s New Reforestation Event", desc: "TEMA works across Turkey for nature and environment with a broad volunteer network.", bg: "https://picsum.photos/1200/600?random=2" },
+  { title: "LÖSEV Children Support Program", desc: "LÖSEV organizes campaigns to support thousands of children with leukemia.", bg: "https://picsum.photos/1200/600?random=3" },
+  { title: "AKUT Search and Rescue Drills", desc: "AKUT volunteers conduct regular drills to prepare for natural disasters and emergencies.", bg: "https://picsum.photos/1200/600?random=4" },
+  { title: "Mavi Pusula Youth Leadership Training", desc: "Programs to develop youth leadership and social responsibility skills.", bg: "https://picsum.photos/1200/600?random=5" },
+  { title: "Buğday Association Organic Farming Projects", desc: "Projects supporting sustainable living and organic farming.", bg: "https://picsum.photos/1200/600?random=6" },
+];
+let headlineIndex = 0;
+function updateHeadline() {
+  const m = document.getElementById("manşet");
+  m.style.backgroundImage = "url('" + headlines[headlineIndex].bg + "')";
+  m.querySelector("#manşet-content h1").innerText = headlines[headlineIndex].title;
+  m.querySelector("#manşet-content p").innerText = headlines[headlineIndex].desc;
+}
+function nextHeadline() { headlineIndex = (headlineIndex + 1) % headlines.length; updateHeadline(); }
+function prevHeadline() { headlineIndex = (headlineIndex - 1 + headlines.length) % headlines.length; updateHeadline(); }
+
+// Volunteer Areas
+const volunteerAreas = [
+  {name: "Environmental Protection", desc: "Volunteering efforts for nature conservation and sustainability."},
+  {name: "Educational Support", desc: "Providing educational materials and guidance for those in need."},
+  {name: "Animal Rights", desc: "Projects related to protection and care of animals."},
+  {name: "Social Aid", desc: "Helping disadvantaged groups in the community."},
+  {name: "Disaster Volunteering", desc: "Support and aid during disasters like earthquakes and floods."},
+];
+
+// Important Organizations (5 with long descriptions, no rarity)
+const organizations = [
+  { name: "TEMA Foundation", desc: "Founded in 1992, the Turkish Foundation for Combating Soil Erosion, Reforestation, and Protection of Natural Resources works extensively on nature and environmental protection, organizing reforestation and erosion control projects across Turkey with a large volunteer network." },
+  { name: "LÖSEV", desc: "The Foundation for Children with Leukemia, established in 1998, supports treatment and education of children with leukemia and cancer throughout Turkey, organizing campaigns to improve their quality of life." },
+  { name: "AKUT", desc: "Founded in 1996, AKUT Search and Rescue Association provides volunteer search and rescue services during natural disasters and emergencies with rapid response teams throughout Turkey." },
+  { name: "Mavi Pusula", desc: "Operating in youth and environmental fields, Mavi Pusula runs social responsibility projects to develop leadership and volunteer skills among youth, offering education and environment protection programs." },
+  { name: "Buğday Association", desc: "The Buğday Association promotes sustainable living through projects on organic farming and healthy living, aiming to raise awareness and protect the environment." },
+];
+
+function createOrganizationCard(org) {
+  const div = document.createElement("div");
+  div.style.background = "rgba(0,0,0,0.3)";
+  div.style.borderRadius = "12px";
+  div.style.padding = "20px";
+  div.style.margin = "10px";
+  div.style.maxWidth = "700px";
+  div.style.textAlign = "left";
+  div.innerHTML = `<h2 style="padding: 8px; border-radius: 8px; display:inline-block;">${org.name}</h2>
+  <p style="margin-top:12px; line-height:1.5;">${org.desc}</p>`;
+  return div;
+}
+
+// Surprise organizations (50, names in Turkish)
+const surpriseOrganizations = [
+  {name: "Etimesgut Sivaslılar Derneği", rarity: "???"}
+];
+// add 49 more random Turkish-like names with rarity
+const orgNames = [
+  "Yeşil Dünya Gönüllüleri", "Deniz Temizliği Hareketi", "Engelsiz Yaşam Derneği", "Çocuklara Umut Vakfı",
+  "Doğa Koruma Gönüllüleri", "Kızılay Gençlik", "Hayvan Dostları Derneği", "Kadın Dayanışma Vakfı",
+  "Gençlik Merkezi", "Afet Yardım Ekibi", "Sokak Hayvanları Koruma", "Sosyal Hizmet Gönüllüleri",
+  "Kan Bağışı Kampanyası", "Gönüllü Öğretmenler", "Çevre Hareketi", "Kültür ve Sanat Gönüllüleri",
+  "Sağlık Destek Ekibi", "Mülteci Yardım Grubu", "Tarih ve Kültür Derneği", "Okuryazarlık Kampanyası",
+  "Bisiklet Dostları", "Gönüllü Psikologlar", "Ağaçlandırma Projesi", "İnsan Hakları Gönüllüleri",
+  "Spor Gönüllüleri", "Çocuk Hakları Derneği", "Eko-Turizm Gönüllüleri", "Engelli Destek Grubu",
+  "Gençlik Spor Kulübü", "Köy Okulu Desteği", "Deniz ve Kıyı Gönüllüleri", "İyilik Hareketi",
+  "Yerel Tarih Araştırmacıları", "Sokak Sanatçıları Derneği", "Trafik Güvenliği Gönüllüleri",
+  "Gençlik Kütüphanesi", "Fakirler için Yardım Vakfı", "Çocuk Spor Kulübü", "Gönüllü Sağlık Çalışanları",
+  "Kadın Girişimciler", "Okul Bahçesi Geliştirme", "Geri Dönüşüm Gönüllüleri", "Müzik ve Sanat Derneği",
+  "Doğa Fotoğrafçıları", "Hayırseverler Kulübü", "Genç Çiftçiler Derneği", "Sosyal Medya Gönüllüleri",
+  "Kültür Festivali Ekibi", "Engelli Spor Kulübü"
+];
+for (let i = 0; i < 49; i++) {
+  const rarities = ["ender", "nadir", "destansı", "gizemli", "efsanevi"];
+  const weights = [50, 25, 15, 8, 2];
+  let total = weights.reduce((a,b)=>a+b,0);
+  let rand = Math.random()*total;
+  let rarity;
+  for(let j=0;j<rarities.length;j++){
+    if(rand<weights[j]){rarity=rarities[j]; break;}
+    rand-=weights[j];
+  }
+  surpriseOrganizations.push({name: orgNames[i], rarity: rarity});
+}
+
+// Fill volunteer areas
+function fillVolunteerAreas() {
+  const container = document.getElementById("alan-liste");
+  container.innerHTML = "";
+  volunteerAreas.forEach(a => {
+    const div = document.createElement("div");
+    div.style.margin = "10px auto";
+    div.style.maxWidth = "700px";
+    div.style.background = "rgba(0,0,0,0.4)";
+    div.style.borderRadius = "10px";
+    div.style.padding = "15px";
+    div.innerHTML = `<h3 style="color:#ffd54f;">${a.name}</h3><p>${a.desc}</p>`;
+    container.appendChild(div);
+  });
+}
+// Fill organizations
+function fillOrganizations() {
+  const container = document.getElementById("kurulus-liste");
+  container.innerHTML = "";
+  organizations.forEach(org => container.appendChild(createOrganizationCard(org)));
+}
+// Surprise button
+function getSurprise() {
+  const box = document.getElementById("surprise-box");
+  const index = Math.floor(Math.random() * (surpriseOrganizations.length - 1)) + 1; 
+  const surpriseOrg = surpriseOrganizations[index];
+  const specialOrg = surpriseOrganizations[0];
+
+  if(!box.dataset.shownSpecial){
+    box.dataset.shownSpecial="true";
+    box.innerHTML = `<div style="background: linear-gradient(90deg, violet, indigo, blue, green, yellow, orange, red); -webkit-background-clip: text; color: transparent; font-weight: 700; font-size: 24px;">${specialOrg.name}</div>`;
+  }else{
+    const colorMap = { "ender":"#4caf50","nadir":"#2196f3","destansı":"#9c27b0","gizemli":"#f44336","efsanevi":"#ffeb3b" };
+    const color=colorMap[surpriseOrg.rarity]||"#fff";
+    box.innerHTML = `<div style="background-color:${color}; color:${surpriseOrg.rarity==="efsanevi"?"#000":"#fff"}; padding: 15px; border-radius: 12px; max-width: 600px; margin: 20px auto;">
+      <h2>${surpriseOrg.name}</h2>
+      <p style="font-weight:bold;">Rarity: ${surpriseOrg.rarity.toUpperCase()}</p>
+    </div>`;
+  }
+}
+
+// Headline navigation
+window.onload = function(){
+  showSection("anasayfa");
+  updateHeadline();
+  fillVolunteerAreas();
+  fillOrganizations();
+  document.getElementById("surprise-btn").addEventListener("click", getSurprise);
+};
+</script>
+
+</head>
+<body>
+
+<nav>
+  <a onclick="showSection('anasayfa')">Home</a>
+  <a onclick="showSection('gonullu-alanlar')">Volunteer Areas</a>
+  <a onclick="showSection('kuruluslar')">Important Organizations</a>
+  <a onclick="showSection('surprise')">Surprise Button</a>
+</nav>
+
+<section id="anasayfa">
+  <div id="manşet">
+    <div class="manşet-btn left" onclick="prevHeadline()">‹</div>
+    <div id="manşet-content">
+      <h1>Headline Title</h1>
+      <p>Headline description will be here.</p>
+    </div>
+    <div class="manşet-btn right" onclick="nextHeadline()">›</div>
+  </div>
+</section>
+
+<section id="gonullu-alanlar">
+  <h1>Volunteer Areas</h1>
+  <div id="alan-liste"></div>
+</section>
+
+<section id="kuruluslar">
+  <h1>Important Volunteer Organizations</h1>
+  <div id="kurulus-liste"></div>
+</section>
+
+<section id="surprise">
+  <h1>Surprise Button</h1>
+  <button id="surprise-btn" class="btn">Show Surprise</button>
+  <div id="surprise-box" style="margin-top:20px;"></div>
+</section>
+
+<!-- Ad Area -->
+<div id="reklam" onclick="window.open('https://kereminciftligi.com/', '_blank')" title="Friend's restaurant">
+  KAVURMA ON SALE!!!
+</div>
+
+</body>
+</html>
